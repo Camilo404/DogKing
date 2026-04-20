@@ -1,11 +1,2019 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const menu = [
+  {
+    nombre: "El Clásico",
+    descripcion: "Pan brioche dorado, salchicha premium, mostaza, ketchup y cebolla caramelizada.",
+    precio: "65",
+    emoji: "🌭",
+    badge: "El favorito",
+    categoria: "Clásicos",
+    picante: 0,
+    tiempo: "8 min",
+  },
+  {
+    nombre: "BBQ Especial",
+    descripcion: "Salchicha ahumada, tocino crujiente, queso cheddar derretido y salsa BBQ artesanal.",
+    precio: "85",
+    emoji: "🔥",
+    badge: "Más pedido",
+    categoria: "Gourmet",
+    picante: 1,
+    tiempo: "10 min",
+  },
+  {
+    nombre: "Mexicano Picante",
+    descripcion: "Jalapeños frescos, pico de gallo, crema, guacamole y salsa valentina.",
+    precio: "80",
+    emoji: "🌶️",
+    badge: "Picante",
+    categoria: "Mexicano",
+    picante: 3,
+    tiempo: "9 min",
+  },
+  {
+    nombre: "Vegano Verde",
+    descripcion: "Salchicha de plantas, aguacate, lechuga, tomate, mostaza de Dijon y pepinillos.",
+    precio: "75",
+    emoji: "🥑",
+    badge: "Plant-based",
+    categoria: "Vegano",
+    picante: 0,
+    tiempo: "9 min",
+  },
+];
+
+const beneficios = [
+  {
+    icono: "🥬",
+    titulo: "Ingredientes Frescos",
+    descripcion: "Seleccionamos los mejores ingredientes cada día. Sin conservadores, todo natural y de proveedores locales.",
+  },
+  {
+    icono: "⚡",
+    titulo: "Entrega Rápida",
+    descripcion: "Tu pedido listo en menos de 20 minutos. Caliente, fresco y directo a tu puerta sin que se enfríe.",
+  },
+  {
+    icono: "💰",
+    titulo: "Precios Justos",
+    descripcion: "Calidad premium sin pagar de más. La mejor relación precio–sabor garantizada de toda la ciudad.",
+  },
+];
+
+const pasos = [
+  { num: "01", icono: "📖", titulo: "Elige tu hot dog", descripcion: "Explora nuestro menú y escoge el que más se te antoje hoy.", color: "accent" },
+  { num: "02", icono: "💬", titulo: "Personalízalo", descripcion: "Agrega extras, dinos el nivel de picante y completa tu pedido por WhatsApp.", color: "primary" },
+  { num: "03", icono: "🛵", titulo: "Disfruta", descripcion: "Lo preparamos al momento y lo llevamos caliente hasta tu puerta en 20 min.", color: "dark" },
+];
+
+const testimonios = [
+  {
+    nombre: "Carlos M.",
+    ubicacion: "Condesa",
+    iniciales: "CM",
+    comentario: "El BBQ Especial es una locura. El tocino crujiente hace toda la diferencia. Ya van tres veces esta semana.",
+    estrellas: 5,
+  },
+  {
+    nombre: "Sofía R.",
+    ubicacion: "Roma Norte",
+    iniciales: "SR",
+    comentario: "Pedí el Mexicano Picante y me conquistó. Llegó caliente y el sabor es increíble. Totalmente recomendado.",
+    estrellas: 5,
+  },
+  {
+    nombre: "Diego L.",
+    ubicacion: "Coyoacán",
+    iniciales: "DL",
+    comentario: "Soy vegano y por fin encuentro un hot dog que sabe igual o mejor que el original. El Vegano Verde es top.",
+    estrellas: 5,
+  },
+];
 ---
 
 <Layout>
-	<Welcome />
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container navbar__inner">
+      <a href="#" class="navbar__logo">
+        <span class="navbar__logo-icon">🌭</span>
+        <span class="navbar__logo-text">Dog <span>King</span></span>
+      </a>
+      <ul class="navbar__links">
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#pasos">Cómo pedir</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#reviews">Opiniones</a></li>
+      </ul>
+      <div class="navbar__right">
+        <span class="status-pill">
+          <span class="status-pill__dot"></span>
+          Abierto ahora
+        </span>
+        <a href="#contacto" class="btn btn--primary navbar__cta">Pedir ahora</a>
+      </div>
+      <button class="navbar__toggle" aria-label="Menú" onclick="this.closest('nav').classList.toggle('open')">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="navbar__mobile">
+      <ul>
+        <li><a href="#menu" onclick="this.closest('nav').classList.remove('open')">Menú</a></li>
+        <li><a href="#pasos" onclick="this.closest('nav').classList.remove('open')">Cómo pedir</a></li>
+        <li><a href="#nosotros" onclick="this.closest('nav').classList.remove('open')">Nosotros</a></li>
+        <li><a href="#reviews" onclick="this.closest('nav').classList.remove('open')">Opiniones</a></li>
+        <li><a href="#contacto" class="btn btn--primary" onclick="this.closest('nav').classList.remove('open')">Pedir ahora</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__bg" aria-hidden="true">
+      <div class="hero__grid-pattern"></div>
+      <div class="shape shape--1"></div>
+      <div class="shape shape--2"></div>
+      <div class="shape shape--3"></div>
+    </div>
+
+    <div class="container hero__inner">
+      <div class="hero__content reveal">
+        <span class="hero__badge">
+          <span class="hero__badge-dot"></span>
+          #1 en la ciudad · 10,000+ pedidos
+        </span>
+
+        <h1 class="hero__title">
+          <span class="hero__title-line">LOS HOT DOGS</span>
+          <span class="hero__title-line hero__title-line--outlined">MÁS SABROSOS</span>
+          <span class="hero__title-line">DE LA CIUDAD
+            <svg class="hero__underline" viewBox="0 0 300 14" fill="none" aria-hidden="true">
+              <path d="M2 10 C 80 2, 160 14, 298 6" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </h1>
+
+        <p class="hero__subtitle">
+          Recetas únicas, ingredientes frescos y sabores que te volarán la mente.
+          Desde clásicos hasta atrevidos — tenemos el hot dog perfecto para ti.
+        </p>
+
+        <div class="hero__actions">
+          <a href="#menu" class="btn btn--primary btn--lg">
+            Ver menú
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#contacto" class="btn btn--dark btn--lg">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="hero__stats">
+          <div class="stat">
+            <span class="stat__number">500+</span>
+            <span class="stat__label">Pedidos diarios</span>
+          </div>
+          <div class="stat__divider"></div>
+          <div class="stat">
+            <span class="stat__number">4.9<span class="stat__star">★</span></span>
+            <span class="stat__label">Calificación</span>
+          </div>
+          <div class="stat__divider"></div>
+          <div class="stat">
+            <span class="stat__number">20min</span>
+            <span class="stat__label">Entrega</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__visual reveal">
+        <!-- Polaroid / Card frame with SVG hot dog illustration -->
+        <div class="hero__card">
+          <div class="hero__card-photo">
+            <svg viewBox="0 0 320 320" class="hotdog-art" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="bunGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#F6CE8A" />
+                  <stop offset="60%" stop-color="#D99B4A" />
+                  <stop offset="100%" stop-color="#A06427" />
+                </linearGradient>
+                <linearGradient id="bunGradTop" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FDE2A8" />
+                  <stop offset="100%" stop-color="#D99B4A" />
+                </linearGradient>
+                <linearGradient id="sausageGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#D14A3A" />
+                  <stop offset="70%" stop-color="#8B2A1D" />
+                  <stop offset="100%" stop-color="#5E170D" />
+                </linearGradient>
+                <radialGradient id="plateGrad" cx="50%" cy="50%" r="60%">
+                  <stop offset="0%" stop-color="#FFE9C8" />
+                  <stop offset="100%" stop-color="#F4A914" />
+                </radialGradient>
+                <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="2" />
+                </filter>
+              </defs>
+
+              <!-- Plate background -->
+              <circle cx="160" cy="170" r="130" fill="url(#plateGrad)" opacity="0.55" />
+              <circle cx="160" cy="170" r="105" fill="#fff" opacity="0.35" />
+
+              <!-- Shadow under bun -->
+              <ellipse cx="160" cy="255" rx="120" ry="14" fill="#141412" opacity="0.22" filter="url(#soft)" />
+
+              <!-- Bottom bun -->
+              <path d="M 40 220 Q 40 260 90 255 L 230 255 Q 280 260 280 220 L 280 200 Q 160 165 40 200 Z"
+                fill="url(#bunGrad)" stroke="#141412" stroke-width="3" stroke-linejoin="round" />
+
+              <!-- Sausage -->
+              <rect x="55" y="150" width="210" height="70" rx="35" fill="url(#sausageGrad)" stroke="#141412" stroke-width="3" />
+              <!-- Sausage highlight -->
+              <path d="M 75 160 Q 160 145 245 160" stroke="#F28B6B" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.7" />
+              <!-- Grill marks -->
+              <line x1="95" y1="155" x2="105" y2="215" stroke="#3B0E06" stroke-width="3" stroke-linecap="round" opacity="0.55" />
+              <line x1="145" y1="150" x2="155" y2="218" stroke="#3B0E06" stroke-width="3" stroke-linecap="round" opacity="0.55" />
+              <line x1="195" y1="152" x2="205" y2="216" stroke="#3B0E06" stroke-width="3" stroke-linecap="round" opacity="0.55" />
+
+              <!-- Mustard zigzag -->
+              <path d="M 70 170 L 85 158 L 100 172 L 115 158 L 130 172 L 145 158 L 160 172 L 175 158 L 190 172 L 205 158 L 220 172 L 235 158 L 250 170"
+                fill="none" stroke="#F4A914" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 70 170 L 85 158 L 100 172 L 115 158 L 130 172 L 145 158 L 160 172 L 175 158 L 190 172 L 205 158 L 220 172 L 235 158 L 250 170"
+                fill="none" stroke="#141412" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.0" />
+
+              <!-- Ketchup zigzag on top -->
+              <path d="M 75 190 L 90 198 L 105 190 L 120 198 L 135 190 L 150 198 L 165 190 L 180 198 L 195 190 L 210 198 L 225 190 L 240 198"
+                fill="none" stroke="#E63946" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- Top bun -->
+              <path d="M 40 155 Q 40 80 160 85 Q 280 80 280 155 Q 280 180 245 175 Q 160 145 75 175 Q 40 180 40 155 Z"
+                fill="url(#bunGradTop)" stroke="#141412" stroke-width="3" stroke-linejoin="round" />
+
+              <!-- Sesame seeds -->
+              <g fill="#FFF6E0" stroke="#141412" stroke-width="1">
+                <ellipse cx="85" cy="120" rx="4" ry="2.5" transform="rotate(-25 85 120)" />
+                <ellipse cx="115" cy="105" rx="4" ry="2.5" transform="rotate(-15 115 105)" />
+                <ellipse cx="150" cy="100" rx="4" ry="2.5" />
+                <ellipse cx="185" cy="102" rx="4" ry="2.5" transform="rotate(12 185 102)" />
+                <ellipse cx="218" cy="112" rx="4" ry="2.5" transform="rotate(22 218 112)" />
+                <ellipse cx="245" cy="128" rx="4" ry="2.5" transform="rotate(30 245 128)" />
+                <ellipse cx="100" cy="140" rx="4" ry="2.5" transform="rotate(-10 100 140)" />
+                <ellipse cx="165" cy="128" rx="4" ry="2.5" transform="rotate(4 165 128)" />
+                <ellipse cx="205" cy="138" rx="4" ry="2.5" transform="rotate(18 205 138)" />
+              </g>
+
+              <!-- Steam -->
+              <g stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.75">
+                <path d="M 110 60 Q 100 45 110 30 Q 120 18 110 5" class="steam steam--1" />
+                <path d="M 160 50 Q 150 35 160 20 Q 170 8 160 -5" class="steam steam--2" />
+                <path d="M 210 60 Q 200 45 210 30 Q 220 18 210 5" class="steam steam--3" />
+              </g>
+            </svg>
+          </div>
+          <div class="hero__card-caption">
+            <div>
+              <span class="hero__card-name">El Clásico</span>
+              <span class="hero__card-sub">Pan brioche · Mostaza · Cebolla</span>
+            </div>
+            <span class="hero__card-stars">★★★★★</span>
+          </div>
+        </div>
+
+        <!-- Price sticker -->
+        <div class="sticker sticker--price">
+          <span class="sticker__small">DESDE</span>
+          <span class="sticker__big">$65</span>
+          <span class="sticker__small">MXN</span>
+        </div>
+
+        <!-- Rating sticker -->
+        <div class="sticker sticker--rating">
+          <span class="sticker__stars">★★★★★</span>
+          <span class="sticker__label">+10k clientes</span>
+        </div>
+
+        <!-- Delivery chip -->
+        <div class="sticker sticker--chip">
+          <span class="sticker__icon">⏱</span>
+          <div>
+            <span class="sticker__chip-title">20 min</span>
+            <span class="sticker__chip-sub">a tu puerta</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE TICKER -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      {Array.from({ length: 3 }).map(() => (
+        <div class="marquee__group">
+          <span class="marquee__item">Ingredientes frescos</span>
+          <span class="marquee__sep">🌭</span>
+          <span class="marquee__item marquee__item--accent">Entrega en 20 min</span>
+          <span class="marquee__sep">🔥</span>
+          <span class="marquee__item">Pan brioche artesanal</span>
+          <span class="marquee__sep">⭐</span>
+          <span class="marquee__item marquee__item--accent">Salsas de la casa</span>
+          <span class="marquee__sep">🌶️</span>
+          <span class="marquee__item">Opciones veganas</span>
+          <span class="marquee__sep">🥑</span>
+          <span class="marquee__item marquee__item--accent">#1 en la ciudad</span>
+          <span class="marquee__sep">👑</span>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- MENÚ -->
+  <section class="menu section" id="menu">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__tag">Nuestro menú</span>
+        <h2 class="section__title">Elige tu <span class="title-highlight">favorito</span></h2>
+        <p class="section__subtitle">Cada hot dog es una experiencia única, preparado con amor y los mejores ingredientes del mercado local.</p>
+      </div>
+
+      <div class="menu__grid">
+        {menu.map((item, i) => (
+          <article class={`menu-card reveal`} style={`transition-delay: ${i * 80}ms`}>
+            <div class="menu-card__top">
+              <span class="menu-card__cat">{item.categoria}</span>
+              <span class="menu-card__badge">{item.badge}</span>
+            </div>
+            <div class="menu-card__emoji-wrap">
+              <div class="menu-card__blob"></div>
+              <div class="menu-card__emoji">{item.emoji}</div>
+            </div>
+            <div class="menu-card__body">
+              <h3 class="menu-card__name">{item.nombre}</h3>
+              <p class="menu-card__desc">{item.descripcion}</p>
+              <div class="menu-card__meta">
+                <div class="spice" title={`Nivel de picante: ${item.picante} / 3`}>
+                  <span class="spice__label">Picante</span>
+                  <div class="spice__dots">
+                    {[0,1,2].map((n) => (
+                      <span class={`spice__dot ${n < item.picante ? "spice__dot--on" : ""}`}></span>
+                    ))}
+                  </div>
+                </div>
+                <span class="menu-card__time">⏱ {item.tiempo}</span>
+              </div>
+              <div class="menu-card__footer">
+                <span class="menu-card__price">
+                  <span class="menu-card__currency">$</span>{item.precio}
+                </span>
+                <a href="#contacto" class="btn btn--primary btn--sm">
+                  Ordenar
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO PEDIR -->
+  <section class="steps section" id="pasos">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__tag section__tag--dark">Rápido y sencillo</span>
+        <h2 class="section__title">¿Cómo pedir?</h2>
+        <p class="section__subtitle">Tres pasos para disfrutar del mejor hot dog de tu vida en menos de lo que tardas en decidir qué ver en Netflix.</p>
+      </div>
+      <div class="steps__grid">
+        {pasos.map((p, i) => (
+          <div class={`step-card step-card--${p.color} reveal`} style={`transition-delay: ${i * 100}ms`}>
+            <div class="step-card__head">
+              <span class="step-card__num">{p.num}</span>
+              <span class="step-card__icon">{p.icono}</span>
+            </div>
+            <h3 class="step-card__title">{p.titulo}</h3>
+            <p class="step-card__desc">{p.descripcion}</p>
+            {i < 2 && (
+              <svg class="step-card__arrow" viewBox="0 0 40 20" fill="none" aria-hidden="true">
+                <path d="M2 10 H36 M28 3 L36 10 L28 17" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUÉ ELEGIRNOS -->
+  <section class="benefits section" id="nosotros">
+    <div class="benefits__bg" aria-hidden="true"></div>
+    <div class="container">
+      <div class="section__header section__header--light reveal">
+        <span class="section__tag">¿Por qué nosotros?</span>
+        <h2 class="section__title">La diferencia <span class="title-accent">Dog King</span></h2>
+        <p class="section__subtitle">No somos solo un hot dog. Somos una experiencia que querrás repetir — y lo sabemos porque nuestros clientes lo hacen.</p>
+      </div>
+      <div class="benefits__grid">
+        {beneficios.map((b, i) => (
+          <div class="benefit-card reveal" style={`transition-delay: ${i * 100}ms`}>
+            <div class="benefit-card__icon">{b.icono}</div>
+            <h3 class="benefit-card__title">{b.titulo}</h3>
+            <p class="benefit-card__desc">{b.descripcion}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section class="reviews section" id="reviews">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__tag">Opiniones reales</span>
+        <h2 class="section__title">Lo que dicen nuestros clientes</h2>
+        <p class="section__subtitle">Más de 10,000 clientes felices nos respaldan. Únete a la familia Dog King.</p>
+      </div>
+      <div class="reviews__grid">
+        {testimonios.map((t, i) => (
+          <div class="review-card reveal" style={`transition-delay: ${i * 100}ms`}>
+            <span class="review-card__quote" aria-hidden="true">“</span>
+            <div class="review-card__stars">{"★".repeat(t.estrellas)}</div>
+            <p class="review-card__text">{t.comentario}</p>
+            <div class="review-card__author">
+              <div class="review-card__avatar">{t.iniciales}</div>
+              <div>
+                <span class="review-card__name">{t.nombre}</span>
+                <span class="review-card__loc">{t.ubicacion}</span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-section" id="contacto">
+    <div class="cta-section__bg" aria-hidden="true"></div>
+    <div class="container cta-section__inner">
+      <div class="cta-section__content reveal">
+        <span class="cta-section__tag">🎉 ¡Hoy es el día!</span>
+        <h2 class="cta-section__title">¿Listo para el mejor hot dog de tu vida?</h2>
+        <p class="cta-section__subtitle">Haz tu pedido por WhatsApp y recíbelo en menos de 20 minutos. Sin apps, sin registros, sin complicaciones.</p>
+        <ul class="cta-section__bullets">
+          <li>
+            <span class="cta-bullet__icon">⚡</span>
+            <div>
+              <strong>Respuesta inmediata</strong>
+              <small>Te contestamos por WhatsApp en segundos</small>
+            </div>
+          </li>
+          <li>
+            <span class="cta-bullet__icon">💳</span>
+            <div>
+              <strong>Pago al entregar</strong>
+              <small>Efectivo, tarjeta o transferencia</small>
+            </div>
+          </li>
+          <li>
+            <span class="cta-bullet__icon">🚀</span>
+            <div>
+              <strong>Envío gratis +$200</strong>
+              <small>En toda la Ciudad de México</small>
+            </div>
+          </li>
+        </ul>
+        <div class="cta-section__actions">
+          <a
+            href="https://wa.me/5215512345678?text=Hola!%20Quiero%20hacer%20un%20pedido%20de%20Dog%20King%20🌭"
+            target="_blank"
+            rel="noopener"
+            class="btn btn--accent btn--lg"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+            </svg>
+            Pedir por WhatsApp
+          </a>
+          <a href="tel:+5215512345678" class="btn btn--outline-light btn--lg">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.81a19.79 19.79 0 01-3.07-8.72A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.12 6.12l1.27-.54a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+            </svg>
+            Llamar ahora
+          </a>
+        </div>
+      </div>
+      <div class="cta-section__visual" aria-hidden="true">
+        <div class="cta-disc">
+          <div class="cta-emoji">🌭</div>
+        </div>
+        <div class="cta-emoji cta-emoji--sm cta-emoji--1">🍟</div>
+        <div class="cta-emoji cta-emoji--sm cta-emoji--2">🥤</div>
+        <div class="cta-emoji cta-emoji--sm cta-emoji--3">🔥</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#" class="navbar__logo">
+          <span class="navbar__logo-icon">🌭</span>
+          <span class="navbar__logo-text">Dog <span>King</span></span>
+        </a>
+        <p class="footer__tagline">Los hot dogs más sabrosos de la ciudad. Calidad, sabor y rapidez garantizados.</p>
+        <form class="newsletter" onsubmit="event.preventDefault(); this.querySelector('button').innerText='¡Listo!'; this.querySelector('input').value='';">
+          <label class="newsletter__label">Recibe promos exclusivas</label>
+          <div class="newsletter__row">
+            <input type="email" placeholder="tu@email.com" required class="newsletter__input" />
+            <button type="submit" class="btn btn--primary btn--sm">Unirme</button>
+          </div>
+        </form>
+        <div class="footer__social">
+          <a href="#" aria-label="Instagram" class="social-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="#" aria-label="Facebook" class="social-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="#" aria-label="TikTok" class="social-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.87a8.27 8.27 0 004.84 1.55V7a4.85 4.85 0 01-1.07-.31z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer__links">
+        <div class="footer__col">
+          <h4>Menú</h4>
+          <ul>
+            <li><a href="#menu">El Clásico</a></li>
+            <li><a href="#menu">BBQ Especial</a></li>
+            <li><a href="#menu">Mexicano Picante</a></li>
+            <li><a href="#menu">Vegano Verde</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Empresa</h4>
+          <ul>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+            <li><a href="#">Franquicias</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="tel:+5215512345678">📞 55 1234 5678</a></li>
+            <li><a href="mailto:hola@dogking.mx">✉️ hola@dogking.mx</a></li>
+            <li><span>📍 CDMX, México</span></li>
+            <li>
+              <span class="status-pill status-pill--sm">
+                <span class="status-pill__dot"></span>
+                Lun–Dom 11am–11pm
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container">
+        <p>© 2026 Dog King · Todos los derechos reservados · Hecho con ❤ y 🌭 en México</p>
+      </div>
+    </div>
+  </footer>
 </Layout>
+
+<script>
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  // Navbar shadow on scroll
+  const nav = document.querySelector('.navbar');
+  const onScroll = () => {
+    if (!nav) return;
+    if (window.scrollY > 6) nav.classList.add('is-scrolled');
+    else nav.classList.remove('is-scrolled');
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+
+<style>
+  /* ── CONTAINER ─────────────────────────────── */
+  .container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ── BUTTONS ───────────────────────────────── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.6rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
+    border: 2px solid transparent;
+  }
+  .btn--sm { padding: 0.5rem 1.1rem; font-size: 0.82rem; }
+  .btn--lg { padding: 1rem 1.9rem; font-size: 1rem; }
+
+  .btn--primary {
+    background: var(--color-primary);
+    color: #fff;
+    border-color: var(--color-dark);
+    box-shadow: var(--shadow-hard-sm);
+  }
+  .btn--primary:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--color-dark);
+    background: var(--color-primary-dark);
+  }
+
+  .btn--dark {
+    background: var(--color-dark);
+    color: var(--color-cream);
+    border-color: var(--color-dark);
+  }
+  .btn--dark:hover {
+    background: var(--color-ink);
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--color-accent);
+  }
+
+  .btn--accent {
+    background: var(--color-accent);
+    color: var(--color-dark);
+    font-weight: 800;
+    border-color: var(--color-dark);
+    box-shadow: var(--shadow-hard-sm);
+  }
+  .btn--accent:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--color-dark);
+    background: var(--color-accent-dark);
+  }
+
+  .btn--outline-light {
+    background: transparent;
+    color: #fff;
+    border-color: rgba(255,255,255,0.45);
+  }
+  .btn--outline-light:hover {
+    background: rgba(255,255,255,0.12);
+    border-color: #fff;
+    transform: translateY(-2px);
+  }
+
+  /* ── SECTION COMMONS ───────────────────────── */
+  .section { padding: 6.5rem 0; position: relative; }
+  .section__header { text-align: center; margin-bottom: 4rem; max-width: 720px; margin-left: auto; margin-right: auto; }
+  .section__tag {
+    display: inline-flex;
+    align-items: center;
+    background: var(--color-accent);
+    color: var(--color-dark);
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    margin-bottom: 1.1rem;
+    border: 2px solid var(--color-dark);
+    box-shadow: 3px 3px 0 var(--color-dark);
+  }
+  .section__tag--dark { background: var(--color-dark); color: var(--color-accent); border-color: var(--color-dark); }
+  .section__title {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5.2vw, 3.8rem);
+    letter-spacing: 0.03em;
+    color: var(--color-dark);
+    line-height: 1.05;
+    margin-bottom: 1rem;
+  }
+  .title-highlight {
+    color: var(--color-primary);
+    position: relative;
+    display: inline-block;
+  }
+  .title-highlight::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0.05em;
+    height: 0.18em;
+    background: var(--color-accent);
+    z-index: -1;
+    border-radius: 4px;
+  }
+  .title-accent { color: var(--color-accent); }
+  .section__subtitle {
+    color: var(--color-gray);
+    font-size: 1.1rem;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+  .section__header--light .section__title { color: #fff; }
+  .section__header--light .section__subtitle { color: rgba(255,255,255,0.65); }
+
+  /* ── STATUS PILL ───────────────────────────── */
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: rgba(46,125,50,0.12);
+    color: var(--color-green);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+  }
+  .status-pill__dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--color-green);
+    box-shadow: 0 0 0 0 rgba(46,125,50,0.6);
+    animation: pulse-dot 1.8s infinite;
+  }
+  .status-pill--sm { font-size: 0.75rem; padding: 0.25rem 0.6rem; }
+
+  @keyframes pulse-dot {
+    0% { box-shadow: 0 0 0 0 rgba(46,125,50,0.5); }
+    70% { box-shadow: 0 0 0 8px rgba(46,125,50,0); }
+    100% { box-shadow: 0 0 0 0 rgba(46,125,50,0); }
+  }
+
+  /* ── NAVBAR ────────────────────────────────── */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 246, 232, 0.85);
+    backdrop-filter: blur(14px) saturate(1.1);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+  .navbar.is-scrolled {
+    background: rgba(255, 246, 232, 0.95);
+    border-bottom-color: rgba(20,20,18,0.08);
+    box-shadow: 0 6px 20px rgba(20,20,18,0.06);
+  }
+  .navbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 74px;
+    gap: 2rem;
+  }
+  .navbar__logo {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    flex-shrink: 0;
+  }
+  .navbar__logo-icon {
+    font-size: 1.9rem;
+    line-height: 1;
+    transform: rotate(-8deg);
+    display: inline-block;
+    transition: transform 0.3s;
+  }
+  .navbar__logo:hover .navbar__logo-icon { transform: rotate(6deg) scale(1.1); }
+  .navbar__logo-text {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    letter-spacing: 0.05em;
+    color: var(--color-dark);
+  }
+  .navbar__logo-text span { color: var(--color-primary); }
+  .navbar__links {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+  }
+  .navbar__links a {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--color-dark);
+    transition: color 0.2s;
+    position: relative;
+  }
+  .navbar__links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2.5px;
+    background: var(--color-primary);
+    transition: width 0.25s;
+    border-radius: 2px;
+  }
+  .navbar__links a:hover { color: var(--color-primary); }
+  .navbar__links a:hover::after { width: 100%; }
+  .navbar__right {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+  .navbar__toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: 6px;
+  }
+  .navbar__toggle span {
+    display: block;
+    width: 24px;
+    height: 2.5px;
+    background: var(--color-dark);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .navbar__mobile {
+    display: none;
+    padding: 1rem 1.5rem 1.5rem;
+    border-top: 1px solid rgba(0,0,0,0.06);
+  }
+  .navbar__mobile ul {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .navbar__mobile a {
+    font-weight: 600;
+    font-size: 1.1rem;
+    display: block;
+    padding: 0.25rem 0;
+  }
+  .navbar.open .navbar__mobile { display: block; }
+
+  /* ── HERO ──────────────────────────────────── */
+  .hero {
+    position: relative;
+    min-height: calc(100vh - 74px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: 4rem 0 5rem;
+  }
+  .hero__bg { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+  .hero__grid-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(20,20,18,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(20,20,18,0.05) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 40%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 40%, transparent 75%);
+  }
+  .shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(6px);
+    opacity: 0.55;
+  }
+  .shape--1 {
+    width: 520px; height: 520px;
+    background: radial-gradient(circle, var(--color-accent), transparent 65%);
+    top: -180px; right: -120px;
+  }
+  .shape--2 {
+    width: 420px; height: 420px;
+    background: radial-gradient(circle, var(--color-primary), transparent 65%);
+    bottom: -120px; left: -120px;
+    opacity: 0.35;
+  }
+  .shape--3 {
+    width: 260px; height: 260px;
+    background: radial-gradient(circle, var(--color-cream-2), transparent 70%);
+    top: 30%; right: 28%;
+  }
+
+  .hero__inner {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    background: #fff;
+    border: 2px solid var(--color-dark);
+    color: var(--color-dark);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.4rem 0.95rem;
+    border-radius: 999px;
+    margin-bottom: 1.5rem;
+    box-shadow: 3px 3px 0 var(--color-dark);
+  }
+  .hero__badge-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    box-shadow: 0 0 0 4px rgba(230,57,70,0.2);
+    animation: pulse-dot 1.8s infinite;
+  }
+
+  .hero__title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7.5vw, 5.8rem);
+    letter-spacing: 0.04em;
+    line-height: 0.95;
+    color: var(--color-dark);
+    margin-bottom: 1.6rem;
+  }
+  .hero__title-line {
+    display: block;
+  }
+  .hero__title-line--outlined {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--color-dark);
+    background: linear-gradient(180deg, var(--color-primary) 0%, #c1121f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    position: relative;
+  }
+  .hero__title-line:last-child {
+    position: relative;
+    display: inline-block;
+  }
+  .hero__underline {
+    position: absolute;
+    left: 0;
+    bottom: -18px;
+    width: 62%;
+    height: 14px;
+    color: var(--color-accent);
+  }
+
+  .hero__subtitle {
+    font-size: 1.12rem;
+    color: var(--color-gray);
+    max-width: 500px;
+    margin-bottom: 2.2rem;
+    line-height: 1.7;
+  }
+
+  .hero__actions {
+    display: flex;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+  .hero__stats {
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+  }
+  .stat__number {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    letter-spacing: 0.05em;
+    color: var(--color-dark);
+    line-height: 1;
+  }
+  .stat__star { color: var(--color-accent); }
+  .stat__label {
+    font-size: 0.78rem;
+    color: var(--color-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+  }
+  .stat__divider {
+    width: 1px;
+    height: 40px;
+    background: rgba(20,20,18,0.15);
+  }
+
+  /* Hero visual */
+  .hero__visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 540px;
+  }
+  .hero__card {
+    position: relative;
+    width: 420px;
+    max-width: 100%;
+    background: #fff;
+    border: 3px solid var(--color-dark);
+    border-radius: 22px;
+    padding: 18px 18px 14px;
+    box-shadow: 14px 14px 0 var(--color-dark);
+    transform: rotate(-3deg);
+    animation: wobble 7s ease-in-out infinite;
+    z-index: 2;
+  }
+  .hero__card-photo {
+    background: linear-gradient(135deg, #FCE3B2, var(--color-accent) 80%, #E89A0D);
+    border-radius: 14px;
+    border: 2px solid var(--color-dark);
+    padding: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero__card-photo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,255,255,0.45), transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(230,57,70,0.15), transparent 40%);
+    pointer-events: none;
+  }
+  .hotdog-art {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 8px 12px rgba(0,0,0,0.15));
+    position: relative;
+    z-index: 1;
+    animation: float 4s ease-in-out infinite;
+  }
+  .steam { animation: steam 3s ease-in-out infinite; transform-origin: center; opacity: 0.7; }
+  .steam--2 { animation-delay: 0.5s; }
+  .steam--3 { animation-delay: 1s; }
+  @keyframes steam {
+    0%, 100% { opacity: 0.6; transform: translateY(0); }
+    50% { opacity: 0.25; transform: translateY(-6px); }
+  }
+
+  .hero__card-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 12px 4px 4px;
+    gap: 1rem;
+  }
+  .hero__card-name {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.04em;
+    color: var(--color-dark);
+    line-height: 1;
+  }
+  .hero__card-sub {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--color-gray);
+    margin-top: 4px;
+    font-weight: 500;
+  }
+  .hero__card-stars {
+    color: var(--color-accent);
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+    -webkit-text-stroke: 0.5px var(--color-dark);
+  }
+
+  /* Stickers */
+  .sticker {
+    position: absolute;
+    background: var(--color-accent);
+    border: 2.5px solid var(--color-dark);
+    border-radius: 18px;
+    padding: 0.8rem 1.1rem;
+    text-align: center;
+    box-shadow: 5px 5px 0 var(--color-dark);
+    z-index: 4;
+    font-weight: 700;
+  }
+  .sticker--price {
+    top: 2%;
+    right: 0;
+    transform: rotate(10deg);
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    animation: wobble-sm 5s ease-in-out infinite;
+  }
+  .sticker__small {
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    color: var(--color-dark);
+  }
+  .sticker__big {
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    letter-spacing: 0.03em;
+    color: var(--color-primary);
+    margin: 0.2rem 0;
+    -webkit-text-stroke: 1px var(--color-dark);
+  }
+  .sticker--rating {
+    bottom: 16%;
+    right: -2%;
+    transform: rotate(-6deg);
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    animation: wobble-sm 6s ease-in-out infinite 0.5s;
+  }
+  .sticker__stars {
+    color: var(--color-accent);
+    font-size: 1rem;
+    letter-spacing: 2px;
+    -webkit-text-stroke: 0.5px var(--color-dark);
+  }
+  .sticker__label {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--color-dark);
+    font-weight: 700;
+  }
+  .sticker--chip {
+    bottom: 4%;
+    left: -6%;
+    transform: rotate(-8deg);
+    background: var(--color-dark);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 1rem;
+    text-align: left;
+    box-shadow: 5px 5px 0 var(--color-primary);
+    animation: wobble-sm 6.5s ease-in-out infinite 1s;
+  }
+  .sticker__icon {
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+  .sticker__chip-title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    letter-spacing: 0.04em;
+    color: var(--color-accent);
+    line-height: 1;
+  }
+  .sticker__chip-sub {
+    display: block;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.7);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(-1deg) translateY(-4px); }
+  }
+  @keyframes wobble-sm {
+    0%, 100% { transform: rotate(var(--r, 0deg)); }
+    50% { transform: rotate(var(--r, 0deg)) translateY(-4px); }
+  }
+  .sticker--price { --r: 10deg; }
+  .sticker--rating { --r: -6deg; }
+  .sticker--chip { --r: -8deg; }
+
+  /* ── MARQUEE ───────────────────────────────── */
+  .marquee {
+    background: var(--color-dark);
+    color: var(--color-cream);
+    overflow: hidden;
+    border-top: 4px solid var(--color-dark);
+    border-bottom: 4px solid var(--color-dark);
+    padding: 1.4rem 0;
+    position: relative;
+    z-index: 2;
+    transform: rotate(-1.2deg);
+    margin: -18px 0;
+    box-shadow: 0 10px 0 rgba(230,57,70,0.15) inset;
+  }
+  .marquee::before,
+  .marquee::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 80px;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .marquee::before {
+    left: 0;
+    background: linear-gradient(90deg, var(--color-dark), transparent);
+  }
+  .marquee::after {
+    right: 0;
+    background: linear-gradient(-90deg, var(--color-dark), transparent);
+  }
+  .marquee__track {
+    display: flex;
+    width: max-content;
+    animation: marquee 30s linear infinite;
+  }
+  .marquee__group {
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+    padding-right: 1.8rem;
+    white-space: nowrap;
+  }
+  .marquee__item {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    letter-spacing: 0.08em;
+    color: var(--color-cream);
+    text-transform: uppercase;
+  }
+  .marquee__item--accent {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-accent);
+  }
+  .marquee__sep {
+    font-size: 1.7rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    animation: spin 6s linear infinite;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-33.333%); }
+  }
+
+  /* ── MENU ──────────────────────────────────── */
+  .menu { background: var(--color-cream); }
+  .menu__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.8rem;
+  }
+  .menu-card {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 2.5px solid var(--color-dark);
+    box-shadow: 6px 6px 0 var(--color-dark);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .menu-card:hover {
+    transform: translate(-3px, -6px);
+    box-shadow: 9px 12px 0 var(--color-dark);
+  }
+  .menu-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.1rem 0;
+    position: relative;
+    z-index: 2;
+  }
+  .menu-card__cat {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-dark);
+    background: var(--color-cream-2);
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--color-dark);
+  }
+  .menu-card__badge {
+    background: var(--color-primary);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--color-dark);
+  }
+  .menu-card__emoji-wrap {
+    position: relative;
+    padding: 1.25rem 1rem 0.5rem;
+    text-align: center;
+  }
+  .menu-card__blob {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, var(--color-accent) 0%, transparent 55%);
+    opacity: 0.35;
+  }
+  .menu-card__emoji {
+    font-size: 5.5rem;
+    line-height: 1;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 10px 14px rgba(0,0,0,0.18));
+    transition: transform 0.3s;
+  }
+  .menu-card:hover .menu-card__emoji { transform: translateY(-4px) rotate(-6deg) scale(1.05); }
+
+  .menu-card__body {
+    padding: 1rem 1.4rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .menu-card__name {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    letter-spacing: 0.04em;
+    color: var(--color-dark);
+    margin-bottom: 0.4rem;
+  }
+  .menu-card__desc {
+    color: var(--color-gray);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    flex: 1;
+    margin-bottom: 1rem;
+  }
+  .menu-card__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    padding: 0.6rem 0;
+    border-top: 1.5px dashed rgba(20,20,18,0.15);
+    border-bottom: 1.5px dashed rgba(20,20,18,0.15);
+  }
+  .spice {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .spice__label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-gray);
+  }
+  .spice__dots { display: flex; gap: 3px; }
+  .spice__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(20,20,18,0.12);
+    border: 1px solid rgba(20,20,18,0.2);
+  }
+  .spice__dot--on {
+    background: var(--color-primary);
+    border-color: var(--color-primary-dark);
+  }
+  .menu-card__time {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-gray);
+  }
+  .menu-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .menu-card__price {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    letter-spacing: 0.04em;
+    color: var(--color-dark);
+    line-height: 1;
+    display: flex;
+    align-items: flex-start;
+  }
+  .menu-card__currency {
+    font-size: 1.2rem;
+    margin-right: 2px;
+    color: var(--color-primary);
+    margin-top: 4px;
+  }
+
+  /* ── STEPS ─────────────────────────────────── */
+  .steps {
+    background: var(--color-cream-2);
+    position: relative;
+    overflow: hidden;
+  }
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 70px;
+    background: var(--color-cream);
+    clip-path: polygon(0 0, 100% 0, 100% 40%, 0 100%);
+  }
+  .steps::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(20,20,18,0.08) 1.2px, transparent 1.5px);
+    background-size: 24px 24px;
+    opacity: 0.55;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, #000 40%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, #000 40%, transparent 80%);
+    pointer-events: none;
+  }
+  .steps__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    position: relative;
+    z-index: 1;
+  }
+  .step-card {
+    background: #fff;
+    border: 3px solid var(--color-dark);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem 1.5rem 1.75rem;
+    position: relative;
+    box-shadow: 7px 7px 0 var(--color-dark);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .step-card:hover {
+    transform: translate(-3px, -5px);
+    box-shadow: 10px 12px 0 var(--color-dark);
+  }
+  .step-card__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 2.5px dashed rgba(20,20,18,0.18);
+  }
+  .step-card__num {
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    letter-spacing: 0.04em;
+    color: #fff;
+    background: var(--color-dark);
+    padding: 0.1rem 0.9rem;
+    border-radius: 999px;
+    line-height: 1.1;
+    border: 2.5px solid var(--color-dark);
+    box-shadow: 3px 3px 0 var(--color-accent);
+  }
+  .step-card__icon {
+    font-size: 2.8rem;
+    line-height: 1;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.15));
+  }
+  .step-card__title {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    letter-spacing: 0.04em;
+    color: var(--color-dark);
+    margin-bottom: 0.6rem;
+  }
+  .step-card__desc {
+    color: var(--color-gray);
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+  .step-card__arrow {
+    position: absolute;
+    top: 50%;
+    right: -26px;
+    width: 40px;
+    height: 20px;
+    color: var(--color-dark);
+    transform: translateY(-50%);
+    z-index: 2;
+  }
+
+  /* Color variants for step cards */
+  .step-card--accent {
+    background: var(--color-accent);
+  }
+  .step-card--accent .step-card__num {
+    background: var(--color-primary);
+    color: #fff;
+    box-shadow: 3px 3px 0 var(--color-dark);
+  }
+  .step-card--primary {
+    background: var(--color-primary);
+  }
+  .step-card--primary .step-card__num {
+    background: var(--color-accent);
+    color: var(--color-dark);
+    box-shadow: 3px 3px 0 var(--color-dark);
+  }
+  .step-card--primary .step-card__title { color: #fff; }
+  .step-card--primary .step-card__desc { color: rgba(255,255,255,0.9); }
+  .step-card--primary .step-card__head { border-bottom-color: rgba(255,255,255,0.35); }
+
+  .step-card--dark {
+    background: var(--color-dark);
+  }
+  .step-card--dark .step-card__num {
+    background: var(--color-accent);
+    color: var(--color-dark);
+    box-shadow: 3px 3px 0 var(--color-primary);
+  }
+  .step-card--dark .step-card__title { color: var(--color-accent); }
+  .step-card--dark .step-card__desc { color: rgba(255,255,255,0.75); }
+  .step-card--dark .step-card__head { border-bottom-color: rgba(255,255,255,0.2); }
+
+  /* ── BENEFITS ──────────────────────────────── */
+  .benefits {
+    position: relative;
+    background: var(--color-dark);
+    color: #fff;
+    overflow: hidden;
+  }
+  .benefits__bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 15% 30%, rgba(244,169,20,0.18) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 70%, rgba(230,57,70,0.18) 0%, transparent 55%);
+  }
+  .benefits .section__tag {
+    background: var(--color-accent);
+    border-color: var(--color-cream);
+    box-shadow: 3px 3px 0 var(--color-accent-dark);
+  }
+  .benefits__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    position: relative;
+    z-index: 1;
+    counter-reset: b;
+  }
+  .benefit-card {
+    background: rgba(255,255,255,0.04);
+    border: 1.5px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem 2rem 2.2rem;
+    position: relative;
+    transition: background 0.25s, transform 0.25s, border-color 0.25s;
+    counter-increment: b;
+  }
+  .benefit-card::before {
+    content: "0" counter(b);
+    position: absolute;
+    top: 1.2rem;
+    right: 1.5rem;
+    font-family: var(--font-black);
+    font-size: 2.2rem;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(244,169,20,0.5);
+    line-height: 1;
+  }
+  .benefit-card:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: var(--color-accent);
+    transform: translateY(-6px);
+  }
+  .benefit-card__icon {
+    font-size: 3.4rem;
+    margin-bottom: 1.2rem;
+    display: block;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.3));
+  }
+  .benefit-card__title {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    letter-spacing: 0.04em;
+    color: var(--color-accent);
+    margin-bottom: 0.7rem;
+  }
+  .benefit-card__desc {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  /* ── REVIEWS ───────────────────────────────── */
+  .reviews { background: var(--color-cream); }
+  .reviews__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.8rem;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    padding: 2rem 1.8rem 1.8rem;
+    border: 2px solid var(--color-dark);
+    box-shadow: 5px 5px 0 var(--color-dark);
+    position: relative;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .review-card:hover {
+    transform: translate(-2px, -4px);
+    box-shadow: 7px 9px 0 var(--color-dark);
+  }
+  .review-card__quote {
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    font-family: var(--font-display);
+    font-size: 5rem;
+    line-height: 1;
+    color: var(--color-accent);
+    -webkit-text-stroke: 2px var(--color-dark);
+  }
+  .review-card__stars {
+    color: var(--color-accent);
+    font-size: 1.15rem;
+    letter-spacing: 2px;
+    margin-bottom: 0.9rem;
+  }
+  .review-card__text {
+    color: var(--color-dark);
+    font-size: 0.98rem;
+    line-height: 1.65;
+    margin-bottom: 1.4rem;
+  }
+  .review-card__author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1.5px dashed rgba(20,20,18,0.15);
+  }
+  .review-card__avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 2px solid var(--color-dark);
+  }
+  .review-card__name {
+    font-weight: 700;
+    color: var(--color-dark);
+    display: block;
+    font-size: 0.95rem;
+  }
+  .review-card__loc {
+    font-size: 0.78rem;
+    color: var(--color-gray);
+  }
+
+  /* ── CTA SECTION ───────────────────────────── */
+  .cta-section {
+    position: relative;
+    background: linear-gradient(135deg, var(--color-primary) 0%, #c1121f 100%);
+    overflow: hidden;
+    padding: 6rem 0;
+    border-top: 3px solid var(--color-dark);
+    border-bottom: 3px solid var(--color-dark);
+  }
+  .cta-section__bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 70% 50%, rgba(244,169,20,0.3) 0%, transparent 55%),
+      radial-gradient(ellipse at 20% 80%, rgba(0,0,0,0.25) 0%, transparent 55%);
+  }
+  .cta-section__inner {
+    display: grid;
+    grid-template-columns: 1.2fr auto;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  .cta-section__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--color-dark);
+    color: var(--color-accent);
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 0.4rem 0.95rem;
+    border-radius: 999px;
+    margin-bottom: 1.2rem;
+    border: 2px solid var(--color-dark);
+  }
+  .cta-section__title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+    letter-spacing: 0.04em;
+    color: #fff;
+    line-height: 1.05;
+    margin-bottom: 1rem;
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.15);
+  }
+  .cta-section__subtitle {
+    color: rgba(255,255,255,0.9);
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    max-width: 540px;
+  }
+  .cta-section__bullets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 2.2rem;
+    max-width: 680px;
+  }
+  .cta-section__bullets li {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1.5px solid rgba(255,255,255,0.25);
+    border-radius: 14px;
+    padding: 0.75rem 0.9rem;
+    color: #fff;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .cta-section__bullets li:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateY(-2px);
+  }
+  .cta-section__bullets li strong {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 2px;
+  }
+  .cta-section__bullets li small {
+    display: block;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.3;
+  }
+  .cta-bullet__icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: var(--color-accent);
+    color: var(--color-dark);
+    border-radius: 12px;
+    border: 2px solid var(--color-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    box-shadow: 3px 3px 0 var(--color-dark);
+  }
+  .cta-section__actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .cta-section__visual {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .cta-disc {
+    width: 240px;
+    height: 240px;
+    background: var(--color-accent);
+    border: 3px solid var(--color-dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 8px 8px 0 var(--color-dark);
+    animation: wobble 6s ease-in-out infinite;
+  }
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+  .cta-emoji {
+    font-size: 8rem;
+    line-height: 1;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.25));
+  }
+  .cta-emoji--sm {
+    position: absolute;
+    font-size: 2.6rem;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.2));
+  }
+  .cta-emoji--1 { top: -8px; right: -8px; animation-delay: 0.5s; }
+  .cta-emoji--2 { bottom: 10px; right: -14px; animation-delay: 1s; }
+  .cta-emoji--3 { bottom: 18px; left: -14px; animation-delay: 1.5s; }
+
+  /* ── FOOTER ────────────────────────────────── */
+  .footer {
+    background: var(--color-dark);
+    color: rgba(255,255,255,0.7);
+    padding: 5rem 0 0;
+    position: relative;
+    z-index: 2;
+  }
+  .footer__inner {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 4rem;
+    padding-bottom: 3.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer .navbar__logo-text { color: #fff; }
+  .footer .navbar__logo-text span { color: var(--color-accent); }
+  .footer__tagline {
+    margin-top: 1rem;
+    font-size: 0.92rem;
+    line-height: 1.7;
+    max-width: 340px;
+    color: rgba(255,255,255,0.55);
+  }
+
+  .newsletter {
+    margin-top: 1.5rem;
+    max-width: 380px;
+  }
+  .newsletter__label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.04em;
+  }
+  .newsletter__row {
+    display: flex;
+    gap: 0.5rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 999px;
+    padding: 0.3rem 0.3rem 0.3rem 1rem;
+    transition: border-color 0.2s;
+  }
+  .newsletter__row:focus-within { border-color: var(--color-accent); }
+  .newsletter__input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+  }
+  .newsletter__input::placeholder { color: rgba(255,255,255,0.35); }
+
+  .footer__social {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+  .social-link {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.7);
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+  }
+  .social-link:hover {
+    background: var(--color-primary);
+    color: #fff;
+    transform: translateY(-3px);
+  }
+  .footer__links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .footer__col h4 {
+    color: #fff;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 1.2rem;
+    font-weight: 700;
+  }
+  .footer__col ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+  .footer__col a, .footer__col span {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.55);
+    transition: color 0.2s;
+  }
+  .footer__col a:hover { color: var(--color-accent); }
+  .footer__bottom { padding: 1.5rem 0; }
+  .footer__bottom p {
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.35);
+  }
+
+  /* ── RESPONSIVE ────────────────────────────── */
+  @media (max-width: 980px) {
+    .hero__inner {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    .hero__subtitle { margin: 0 auto 2.2rem; }
+    .hero__actions { justify-content: center; }
+    .hero__stats { justify-content: center; flex-wrap: wrap; gap: 1.2rem; }
+    .hero__visual { min-height: 460px; order: -1; padding: 1rem 0; }
+    .hero__card { width: 340px; }
+    .hero__title { font-size: clamp(2.6rem, 9vw, 4.2rem); }
+    .hero__underline { width: 80%; bottom: -12px; }
+
+    .steps__grid { gap: 2.5rem; }
+    .step-card__arrow { display: none; }
+
+    .cta-section__inner { grid-template-columns: 1fr; text-align: center; }
+    .cta-section__actions { justify-content: center; }
+    .cta-section__bullets { margin-left: auto; margin-right: auto; text-align: left; }
+    .cta-section__visual { margin: 0 auto; }
+    .cta-section__subtitle { margin-left: auto; margin-right: auto; }
+
+    .footer__inner { grid-template-columns: 1fr; gap: 3rem; }
+    .footer__links { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (max-width: 720px) {
+    .section { padding: 4.5rem 0; }
+    .navbar__links, .navbar__cta, .navbar__right .status-pill { display: none; }
+    .navbar__right .btn { display: none; }
+    .navbar__toggle { display: flex; }
+
+    .hero__card { width: 280px; padding: 14px 14px 10px; box-shadow: 9px 9px 0 var(--color-dark); }
+    .sticker--price { padding: 0.55rem 0.85rem; }
+    .sticker__big { font-size: 2rem; }
+    .sticker--rating { bottom: 18%; right: -4%; padding: 0.5rem 0.75rem; }
+    .sticker--chip { bottom: 2%; left: -4%; padding: 0.55rem 0.75rem; }
+    .sticker__chip-title { font-size: 1.2rem; }
+    .sticker__chip-sub { font-size: 0.62rem; }
+
+    .hero__actions { flex-direction: column; align-items: stretch; }
+    .hero__actions .btn { width: 100%; justify-content: center; }
+
+    .footer__links { grid-template-columns: 1fr 1fr; }
+    .marquee__item { font-size: 1.35rem; }
+    .marquee__sep { font-size: 1.3rem; }
+    .marquee__group { gap: 1.2rem; padding-right: 1.2rem; }
+
+    .cta-section__bullets { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 420px) {
+    .menu__grid { grid-template-columns: 1fr; }
+    .footer__links { grid-template-columns: 1fr; }
+    .stat__divider { display: none; }
+  }
+</style>
